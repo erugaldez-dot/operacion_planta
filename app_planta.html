@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planta">
+<meta name="theme-color" content="#1d2832">
+<title>Planta de Áridos — Grupo Pafal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--ink:#1d2832;--paper:#f4f1ea;--card:#ffffff;--line:#e4ddd1;--line2:#e4ddd1;
+--steel:#2c4a63;--sand:#b3833f;--sand-soft:#ece3d4;--muted:#79808a;--hint:#a39f96;
+--ok:#3c6e47;--stop:#9e3b32;--accent:#2c4a63}
+body{font-family:'Libre Franklin',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--ink);
+-webkit-font-smoothing:antialiased;padding-bottom:84px;max-width:540px;margin:0 auto;min-height:100vh}
+h1,h2,.disp,.kn,.cval,.tasklbl,.hco{font-family:'Archivo',sans-serif}
+.hdr{background:var(--ink);color:#fff;padding:13px 17px;display:flex;align-items:center;gap:12px;
+position:sticky;top:0;z-index:50;padding-top:calc(13px + env(safe-area-inset-top));
+border-bottom:3px solid var(--accent)}
+.hdr .logobox{height:44px;width:44px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;color:var(--ink);letter-spacing:-.5px;flex-shrink:0;box-shadow:inset 0 -4px 0 var(--sand)}
+.hco{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--sand)}
+.htitle{font-size:15px;font-weight:600;opacity:.95;margin-top:1px}
+.sync{margin-left:auto;font-size:10px;text-align:right;opacity:.7;line-height:1.35}
+.sync b{display:block;font-size:11px;opacity:1}
+.page{display:none;padding:17px}.page.on{display:block}
+.intro{font-size:12px;color:var(--muted);margin:-2px 0 15px;letter-spacing:.2px}
+/* botones de tarea */
+.taskbtn{width:100%;display:flex;align-items:center;gap:15px;background:var(--card);
+border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:12px;cursor:pointer;
+box-shadow:0 1px 2px rgba(29,40,50,.04);transition:transform .09s,border-color .15s;text-align:left}
+.taskbtn:active{transform:scale(.985);border-color:var(--accent)}
+.ill{width:62px;height:62px;flex-shrink:0;background:var(--sand-soft);border-radius:13px;
+display:flex;align-items:center;justify-content:center}
+.ill svg{width:46px;height:46px}
+.tasklbl{flex:1;font-size:17px;font-weight:700;color:var(--ink);line-height:1.2}
+.tchev{color:var(--hint);font-size:22px}
+/* paneles */
+.back{background:none;border:none;color:var(--accent);font-size:14px;font-weight:700;
+margin-bottom:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:13px;
+box-shadow:0 1px 3px rgba(29,40,50,.05)}
+.ct{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--steel);
+margin-bottom:15px;display:flex;align-items:center;gap:9px}
+.ct .ill{width:40px;height:40px;border-radius:9px}.ct .ill svg{width:30px;height:30px}
+.flbl{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:block}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:14px;
+font-size:16px;font-family:inherit;background:#fdfcfa;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#fff}
+.field{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{flex:1;min-width:84px;text-align:center;padding:13px 9px;border:2px solid var(--line);
+border-radius:12px;font-size:15px;font-weight:700;color:var(--muted);background:#fff;cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.ctr{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 4px}
+.cbtn{width:58px;height:58px;border-radius:14px;border:none;background:var(--steel);color:#fff;
+font-size:30px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cbtn:active{transform:scale(.93)}
+.cval{font-size:50px;font-weight:800;min-width:92px;text-align:center;color:var(--ink)}
+.cunit{text-align:center;font-size:11px;letter-spacing:2px;color:var(--hint);font-weight:700;margin-bottom:6px}
+.btn{width:100%;border:none;border-radius:14px;padding:18px;font-size:17px;font-weight:800;color:#fff;
+background:var(--steel);cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:9px;
+font-family:'Archivo',sans-serif;letter-spacing:.3px}
+.btn:active{transform:scale(.985)}
+.btn .ti{font-size:21px}
+/* historial */
+.mi{border-bottom:1px solid var(--line);padding:13px 0;display:flex;align-items:center;gap:13px}
+.mi:last-child{border:none}
+.mi .ill{width:46px;height:46px;border-radius:11px}.mi .ill svg{width:34px;height:34px}
+.mi-main{flex:1;min-width:0}
+.mi-t{font-size:15px;font-weight:700}
+.mi-s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+/* kpi */
+.kbox{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:15px;text-align:center;margin-bottom:11px}
+.kl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:7px}
+.kn{font-size:33px;font-weight:800;color:var(--steel);line-height:1}
+.ku{font-size:12px;color:var(--hint);font-weight:600;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.empty{text-align:center;padding:38px 16px;color:var(--hint)}
+.empty i{font-size:42px;display:block;margin-bottom:11px;opacity:.5}
+.idbar{background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;margin-bottom:15px;
+display:flex;align-items:center;gap:12px;font-size:14px}
+.idbar .ib-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--sand);font-size:21px}
+.idbar b{font-size:15px;font-weight:700}.idbar .ib-s{font-size:11px;opacity:.7}
+.idbar .chg{margin-left:auto;color:var(--sand);font-weight:700;font-size:13px;cursor:pointer}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:540px;
+background:var(--card);border-top:1.5px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nb{flex:1;border:none;background:none;padding:12px 4px 10px;color:var(--hint);font-size:11px;
+font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nb i{font-size:22px}.nb.on{color:var(--accent)}
+.overlay{position:fixed;inset:0;background:rgba(29,40,50,.55);backdrop-filter:blur(3px);display:none;
+align-items:center;justify-content:center;z-index:200;flex-direction:column;gap:15px}
+.overlay.on{display:flex}
+.spin{width:44px;height:44px;border:4px solid rgba(255,255,255,.25);border-top-color:var(--sand);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}.overlay p{color:#fff;font-weight:600}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--ink);
+color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:300;opacity:0;
+transition:.3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.err{background:var(--stop)}.toast.ok{background:var(--ok)}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logobox">GP</div>
+  <div><div class="hco">GRUPO PAFAL</div><div class="htitle">Planta de Áridos</div></div>
+  <div class="sync"><b id="sync-state">—</b><span id="sync-time">sin sincronizar</span></div>
+</div>
+
+<div class="page on" id="page-reg"><p class="intro">Bitácora del plantero. Toca lo que ocurre en la planta.</p><div id="reg-home"><button class="taskbtn" onclick="evDirecto('Encender planta')"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="50" r="26" fill="var(--sand-soft)"/>
+<path d="M48 28 V48" stroke-width="4"/>
+<path d="M36 38 A20 20 0 1 0 60 38" stroke-width="4"/>
+</svg></span><span class="tasklbl">Encender planta</span><i class="ti ti-chevron-right tchev"></i></button><button class="taskbtn" onclick="panel('alim')"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 28 H76 L60 56 H36 Z" fill="var(--sand-soft)"/>
+<path d="M36 56 H60 L56 70 H40 Z" fill="#fff"/>
+<circle cx="40" cy="20" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="50" cy="16" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="58" cy="21" r="2.6" fill="var(--sand)" stroke="none"/>
+<path d="M44 78 H56" />
+</svg></span><span class="tasklbl">Alimentación al buzón</span><i class="ti ti-chevron-right tchev"></i></button><button class="taskbtn" onclick="panel('parada')"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="48" r="28" fill="var(--sand-soft)"/>
+<rect x="38" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+<rect x="51" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+</svg></span><span class="tasklbl">Parada / sin alimentación</span><i class="ti ti-chevron-right tchev"></i></button><button class="taskbtn" onclick="evDirecto('Apagar planta')"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="50" r="26" fill="#fff"/>
+<path d="M48 30 V48" stroke-width="4" stroke="var(--muted)"/>
+<path d="M36 40 A20 20 0 1 0 60 40" stroke-width="4" stroke="var(--muted)"/>
+</svg></span><span class="tasklbl">Apagar planta</span><i class="ti ti-chevron-right tchev"></i></button><button class="taskbtn" onclick="panel('otro')"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 18 H58 L72 32 V78 H26 Z" fill="#fff"/>
+<path d="M58 18 V32 H72" />
+<path d="M34 44 H62 M34 54 H62 M34 64 H52" stroke-width="2.6" stroke="var(--sand)"/>
+</svg></span><span class="tasklbl">Otro / tarea</span><i class="ti ti-chevron-right tchev"></i></button></div><div id="panel-alim" style="display:none">
+  <button class="back" onclick="homeReg()"><i class="ti ti-arrow-left"></i>Volver</button>
+  <div class="card"><div class="ct"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 28 H76 L60 56 H36 Z" fill="var(--sand-soft)"/>
+<path d="M36 56 H60 L56 70 H40 Z" fill="#fff"/>
+<circle cx="40" cy="20" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="50" cy="16" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="58" cy="21" r="2.6" fill="var(--sand)" stroke="none"/>
+<path d="M44 78 H56" />
+</svg></span>Alimentación al buzón</div>
+    <p class="flbl">¿Qué cargador alimentó?</p>
+    <div class="chips" id="carg-chips" style="margin-bottom:18px">
+      <div class="chip on" onclick="setCarg('Cargador JCB 455 ZX',this)">JCB 455</div>
+      <div class="chip" onclick="setCarg('Cargador JCB 456 ZX',this)">JCB 456</div></div>
+    <p class="cunit">PALADAS ECHADAS</p>
+    <div class="ctr"><button class="cbtn" onclick="stepPal(-1)">−</button><span class="cval" id="palv">0</span><button class="cbtn" onclick="stepPal(1)">+</button></div>
+    <button class="btn" onclick="guardarAlim()"><i class="ti ti-check"></i>Registrar alimentación</button></div></div>
+<div id="panel-parada" style="display:none">
+  <button class="back" onclick="homeReg()"><i class="ti ti-arrow-left"></i>Volver</button>
+  <div class="card"><div class="ct"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="48" r="28" fill="var(--sand-soft)"/>
+<rect x="38" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+<rect x="51" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+</svg></span>Motivo de la parada</div>
+    <div class="chips" id="mot-chips" style="flex-direction:column">
+      <div class="chip" onclick="setMotivo('Falta de alimentación',this)">Falta de alimentación</div>
+      <div class="chip" onclick="setMotivo('Atasco',this)">Atasco</div>
+      <div class="chip" onclick="setMotivo('Mantención / falla mecánica',this)">Mantención / falla mecánica</div>
+      <div class="chip" onclick="setMotivo('Problema en cinta transportadora',this)">Problema en cinta transportadora</div>
+      <div class="chip" onclick="setMotivo('Colación / cambio de turno',this)">Colación / cambio de turno</div>
+      <div class="chip" onclick="setMotivo('Falta de camión',this)">Falta de camión</div>
+      <div class="chip" onclick="setMotivo('Otro',this)">Otro</div></div>
+    <button class="btn" style="margin-top:16px" onclick="guardarParada()"><i class="ti ti-check"></i>Registrar parada</button></div></div>
+<div id="panel-otro" style="display:none">
+  <button class="back" onclick="homeReg()"><i class="ti ti-arrow-left"></i>Volver</button>
+  <div class="card"><div class="ct"><span class="ill"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 18 H58 L72 32 V78 H26 Z" fill="#fff"/>
+<path d="M58 18 V32 H72" />
+<path d="M34 44 H62 M34 54 H62 M34 64 H52" stroke-width="2.6" stroke="var(--sand)"/>
+</svg></span>Otro evento / tarea</div>
+    <textarea id="otro-txt" rows="3" placeholder="Describe lo que pasó..."></textarea>
+    <button class="btn" style="margin-top:13px" onclick="guardarOtro()"><i class="ti ti-check"></i>Registrar</button></div></div></div>
+
+<div class="page" id="page-hist">
+  <div class="card"><div class="ct"><i class="ti ti-history"></i>Historial reciente
+    <button class="chg" style="margin-left:auto;border:none;background:none;color:var(--accent);font-weight:700;cursor:pointer" onclick="recargar()">↻ Actualizar</button></div>
+    <div id="hist-list"></div>
+  </div>
+</div>
+
+<div class="page" id="page-rend">
+  <div class="card"><div class="ct"><i class="ti ti-chart-bar"></i>Rendimiento promedio</div>
+    <div id="rend-body"></div></div>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="goPage('reg')"><i class="ti ti-clipboard-plus"></i>Registrar</button>
+  <button class="nb" onclick="goPage('hist')"><i class="ti ti-list-details"></i>Historial</button>
+  <button class="nb" onclick="goPage('rend')"><i class="ti ti-chart-bar"></i>Rendimiento</button>
+</div>
+
+<div class="overlay" id="ov"><div class="spin"></div><p id="ov-msg">Enviando...</p></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbwrYLptJoiK3eRBoqv7X-r6eWoVHYjJsPYC2RufvewMZt8DyO1FNE3kpegLUuXFXM1A/exec', SK='pafal_planta_v1';
+function getRegs(){ try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]} }
+function saveLocal(r){ const a=getRegs(); a.unshift(r); localStorage.setItem(SK,JSON.stringify(a)); }
+function nowF(){ const d=new Date(); return {fecha:d.toLocaleDateString('es-CL'),hora:d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}),id:d.getTime()}; }
+function toast(m,c){ const t=document.getElementById('toast'); t.textContent=m; t.className='toast show '+(c||''); setTimeout(()=>t.className='toast',2200); }
+function ov(m){ document.getElementById('ov-msg').textContent=m||'Enviando...'; document.getElementById('ov').classList.add('on'); }
+function ovHide(){ document.getElementById('ov').classList.remove('on'); }
+function goPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+n).classList.add('on');
+  [{reg:0,hist:1,rend:2}[n]].forEach(i=>document.querySelectorAll('.nb')[i].classList.add('on'));
+  if(n==='hist') renderHist();
+  if(n==='rend') renderRend();
+}
+async function enviarSheets(r){
+  try{
+    await fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+    const a=getRegs(), i=a.findIndex(x=>x.id===r.id);
+    if(i>=0){a[i].synced=true; localStorage.setItem(SK,JSON.stringify(a));}
+    updSync(); return true;
+  }catch(e){ return false; }
+}
+async function recargar(){
+  ov('Actualizando desde Sheets...');
+  try{
+    const res=await fetch(SHEETS_URL+'?action=get'); const data=await res.json();
+    if(data.ok && data.registros){
+      const mapped=data.registros.map(m=>({...m,synced:true})).sort((a,b)=>Number(b.id)-Number(a.id));
+      localStorage.setItem(SK,JSON.stringify(mapped));
+      toast('Actualizado','ok'); renderHist(); renderRend(); updSync();
+    } else toast('Sheets sin datos aún');
+  }catch(e){ toast('No se pudo actualizar','err'); }
+  ovHide();
+}
+function updSync(){
+  const a=getRegs(), pend=a.filter(x=>!x.synced).length;
+  document.getElementById('sync-state').textContent = pend? pend+' pendiente(s)' : 'Al día';
+  document.getElementById('sync-time').textContent = a.length? a.length+' registros' : 'sin registros';
+}
+async function commit(r){
+  saveLocal({...r,synced:false}); updSync();
+  ov('Enviando a Sheets...');
+  const ok=await enviarSheets(r); ovHide();
+  toast(ok?'Guardado':'Guardado local (se reintenta)','ok');
+  resetForm(); setTimeout(()=>goPage('hist'),850);
+}
+(async()=>{ const p=getRegs().filter(x=>!x.synced); for(const r of p){await enviarSheets(r);} updSync(); })();
+
+const ILL={truck:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="28" cy="74" r="9" fill="#fff"/><circle cx="68" cy="74" r="9" fill="#fff"/>
+<circle cx="28" cy="74" r="3.2" fill="var(--steel)" stroke="none"/><circle cx="68" cy="74" r="3.2" fill="var(--steel)" stroke="none"/>
+<path d="M10 65 V40 H46 L58 30 H72 L82 44 V65" fill="var(--sand-soft)"/>
+<path d="M10 65 H86" />
+<path d="M58 30 H72 L82 44 H58 Z" fill="#fff"/>
+<path d="M16 44 H40 V58 H16 Z" fill="#fff"/>
+</svg>`,loader:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="30" cy="72" r="11" fill="#fff"/><circle cx="68" cy="72" r="11" fill="#fff"/>
+<circle cx="30" cy="72" r="3.5" fill="var(--steel)" stroke="none"/><circle cx="68" cy="72" r="3.5" fill="var(--steel)" stroke="none"/>
+<path d="M44 62 V44 H64 L70 36 H80 V62" fill="var(--sand-soft)"/>
+<path d="M64 44 H72 V36 H64 Z" fill="#fff"/>
+<path d="M44 50 L18 42 L12 50 L14 58 L40 60" fill="var(--sand-soft)"/>
+<path d="M12 50 L20 52" />
+</svg>`,excav:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="66" width="46" height="12" rx="6" fill="#fff"/>
+<circle cx="20" cy="72" r="2.4" fill="var(--steel)" stroke="none"/><circle cx="35" cy="72" r="2.4" fill="var(--steel)" stroke="none"/><circle cx="50" cy="72" r="2.4" fill="var(--steel)" stroke="none"/>
+<path d="M26 66 V52 H48 V66" fill="var(--sand-soft)"/>
+<path d="M30 52 V46 H44 V52" fill="#fff"/>
+<path d="M48 58 L66 44 L80 50" />
+<path d="M80 50 L84 60 L74 62 L72 54 Z" fill="var(--sand-soft)"/>
+</svg>`,hopper:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 28 H76 L60 56 H36 Z" fill="var(--sand-soft)"/>
+<path d="M36 56 H60 L56 70 H40 Z" fill="#fff"/>
+<circle cx="40" cy="20" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="50" cy="16" r="2.6" fill="var(--sand)" stroke="none"/><circle cx="58" cy="21" r="2.6" fill="var(--sand)" stroke="none"/>
+<path d="M44 78 H56" />
+</svg>`,plant:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 78 V50 L34 60 V50 L54 60 V44 H78 V78 Z" fill="var(--sand-soft)"/>
+<path d="M62 44 V28 H70 V44" fill="#fff"/>
+<path d="M22 62 V70 M40 64 V70 M62 56 V70" />
+<circle cx="48" cy="20" r="2" fill="var(--sand)" stroke="none"/>
+</svg>`,power:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="50" r="26" fill="var(--sand-soft)"/>
+<path d="M48 28 V48" stroke-width="4"/>
+<path d="M36 38 A20 20 0 1 0 60 38" stroke-width="4"/>
+</svg>`,poweroff:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="50" r="26" fill="#fff"/>
+<path d="M48 30 V48" stroke-width="4" stroke="var(--muted)"/>
+<path d="M36 40 A20 20 0 1 0 60 40" stroke-width="4" stroke="var(--muted)"/>
+</svg>`,pause:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="48" cy="48" r="28" fill="var(--sand-soft)"/>
+<rect x="38" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+<rect x="51" y="36" width="7" height="24" rx="2" fill="var(--steel)" stroke="none"/>
+</svg>`,note:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 18 H58 L72 32 V78 H26 Z" fill="#fff"/>
+<path d="M58 18 V32 H72" />
+<path d="M34 44 H62 M34 54 H62 M34 64 H52" stroke-width="2.6" stroke="var(--sand)"/>
+</svg>`,cones:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 74 L40 34 L50 74 Z" fill="var(--sand-soft)"/>
+<path d="M22 74 H58" />
+<path d="M36 50 H44 M34 62 H46" stroke="#fff" stroke-width="3"/>
+<path d="M56 74 L64 44 L72 74 Z" fill="#fff"/>
+<path d="M50 74 H78" />
+</svg>`,internal:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="34" cy="66" r="7" fill="#fff"/><circle cx="62" cy="66" r="7" fill="#fff"/>
+<path d="M20 60 V44 H50 L58 36 H68 L76 46 V60" fill="var(--sand-soft)"/>
+<path d="M20 60 H78"/>
+<path d="M30 24 A18 18 0 0 1 66 22" stroke="var(--sand)" stroke-width="3"/>
+<path d="M66 14 L67 23 L58 22" stroke="var(--sand)" stroke-width="3" fill="none"/>
+</svg>`,pile:`<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="var(--steel)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 64 L40 30 L66 64 Z" fill="var(--sand-soft)"/>
+<path d="M44 64 L64 40 L84 64 Z" fill="#fff"/>
+<circle cx="36" cy="56" r="1.8" fill="var(--sand)" stroke="none"/><circle cx="44" cy="58" r="1.8" fill="var(--sand)" stroke="none"/><circle cx="40" cy="50" r="1.8" fill="var(--sand)" stroke="none"/>
+<path d="M12 76 C24 70 30 82 42 76 S60 70 72 76 84 78 86 76" stroke="var(--steel)" stroke-width="2.6"/>
+</svg>`};
+function homeReg(){document.querySelectorAll('[id^=panel-]').forEach(p=>p.style.display='none');document.getElementById('reg-home').style.display='block';}
+function panel(p){document.getElementById('reg-home').style.display='none';document.querySelectorAll('[id^=panel-]').forEach(x=>x.style.display='none');document.getElementById('panel-'+p).style.display='block';}
+function kbox(l,n,u){return '<div class="kbox"><div class="kl">'+l+'</div><div class="kn">'+n+'</div><div class="ku">'+(u||'')+'</div></div>';}
+
+let pal=0, palCarg='Cargador JCB 455 ZX', motivoSel='';
+function evDirecto(ev){ commit({...nowF(),evento:ev,cargador:'',paladas:'',motivo:'',detalle:''}); }
+function stepPal(d){pal=Math.max(0,pal+d);document.getElementById('palv').textContent=pal;}
+function setCarg(v,el){palCarg=v;document.querySelectorAll('#carg-chips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function setMotivo(v,el){motivoSel=v;document.querySelectorAll('#mot-chips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function guardarAlim(){ if(pal<=0){toast('Indica las paladas','err');return;} commit({...nowF(),evento:'Alimentación',cargador:palCarg,paladas:pal,motivo:'',detalle:''}); }
+function guardarParada(){ if(!motivoSel){toast('Elige el motivo','err');return;} commit({...nowF(),evento:'Parada',cargador:'',paladas:'',motivo:motivoSel,detalle:''}); }
+function guardarOtro(){ const t=document.getElementById('otro-txt').value.trim(); if(!t){toast('Escribe la tarea','err');return;} commit({...nowF(),evento:'Otro',cargador:'',paladas:'',motivo:'',detalle:t}); }
+function resetForm(){pal=0;document.getElementById('palv').textContent='0';motivoSel='';document.querySelectorAll('#mot-chips .chip').forEach(c=>c.classList.remove('on'));const o=document.getElementById('otro-txt');if(o)o.value='';homeReg();}
+function renderHist(){
+  const a=getRegs(); const el=document.getElementById('hist-list');
+  if(!a.length){el.innerHTML='<div class="empty"><i class="ti ti-clipboard-off"></i>Sin registros aún</div>';return;}
+  const mp={'Encender planta':'power','Alimentación':'hopper','Parada':'pause','Apagar planta':'poweroff','Otro':'note'};
+  el.innerHTML=a.slice(0,60).map(r=>{let sub=r.fecha+' · '+r.hora;
+    if(r.evento==='Alimentación')sub+=' · '+(r.cargador||'').replace('Cargador ','')+' · '+r.paladas+' paladas';
+    if(r.evento==='Parada')sub+=' · '+r.motivo; if(r.detalle)sub+=' · '+r.detalle;
+    return '<div class="mi"><span class="ill">'+(ILL[mp[r.evento]]||ILL.note)+'</span><div class="mi-main"><div class="mi-t">'+r.evento+'</div><div class="mi-s">'+sub+'</div></div></div>';}).join('');
+}
+function renderRend(){
+  const a=getRegs();
+  const alim=a.filter(r=>r.evento==='Alimentación').sort((x,y)=>Number(x.id)-Number(y.id));
+  let gaps=[]; for(let i=1;i<alim.length;i++){const g=(Number(alim[i].id)-Number(alim[i-1].id))/60000; if(g>0&&g<=240)gaps.push(g);}
+  const ritmo=gaps.length?gaps.reduce((s,x)=>s+x,0)/gaps.length:0;
+  const totPal=alim.reduce((s,r)=>s+(Number(r.paladas)||0),0);
+  const palProm=alim.length?totPal/alim.length:0;
+  const paradas=a.filter(r=>r.evento==='Parada');
+  const cnt={}; paradas.forEach(r=>cnt[r.motivo]=(cnt[r.motivo]||0)+1);
+  let top='—',tn=0; for(const k in cnt){if(cnt[k]>tn){tn=cnt[k];top=k;}}
+  document.getElementById('rend-body').innerHTML='<div class="grid2">'
+   +kbox('Ritmo alimentación',ritmo?ritmo.toFixed(0):'—','min entre paladas')
+   +kbox('Paladas por carga',palProm?palProm.toFixed(1):'—','paladas')
+   +kbox('Alimentaciones',alim.length,'cargas')+kbox('Paradas',paradas.length,'veces')+'</div>'
+   +'<div class="kbox"><div class="kl">Causa de parada más frecuente</div><div style="font-size:16px;font-weight:800;color:var(--sand);margin-top:6px;font-family:Archivo">'+top+(tn?' ('+tn+')':'')+'</div></div>';
+}
+
+updSync();
+</script>
+</body>
+</html>
